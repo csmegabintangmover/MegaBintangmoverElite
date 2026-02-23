@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT. Mega Bintangmover Logistik</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--navy:#0a192f;
+--gold:#d4af37;
+--light:#f4f6f9;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:var(--navy);
+color:white;
+}
+
+/* HEADER */
+header{
+position:fixed;
+width:100%;
+top:0;
+background:rgba(10,25,47,0.95);
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 50px;
+z-index:1000;
+}
+
+header img{
+height:50px;
+}
+
+.header-buttons button{
+background:var(--gold);
+border:none;
+padding:8px 15px;
+border-radius:5px;
+cursor:pointer;
+font-weight:600;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+background:url('truck.jpg') center/cover no-repeat;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+}
+
+.hero::after{
+content:'';
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(to right, rgba(10,25,47,0.95), rgba(10,25,47,0.6));
+top:0;
+left:0;
+}
+
+.hero-content{
+position:relative;
+z-index:1;
+animation:fadeIn 2s ease forwards;
+}
+
+.hero h1{
+font-size:48px;
+color:var(--gold);
+letter-spacing:2px;
+}
+
+.hero h2{
+font-weight:300;
+margin-top:15px;
+}
+
+.hero p{
+margin-top:20px;
+opacity:0.8;
+}
+
+/* SECTIONS */
+.section{
+padding:100px 10%;
+animation:fadeUp 1.5s ease;
+}
+
+/* BOX DIMENSIONS */
+.box-container{
+display:flex;
+gap:40px;
+margin-top:40px;
+flex-wrap:wrap;
+}
+
+.box-card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:15px;
+flex:1;
+min-width:280px;
+border:1px solid rgba(212,175,55,0.3);
+transition:0.3s;
+}
+
+.box-card:hover{
+transform:translateY(-10px);
+border:1px solid var(--gold);
+}
+
+/* BOOKING */
+.booking{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(12px);
+padding:40px;
+border-radius:20px;
+border:1px solid rgba(212,175,55,0.4);
+}
+
+.booking input, .booking select{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:none;
+border-radius:8px;
+}
+
+.submit-btn{
+background:var(--gold);
+color:black;
+font-weight:700;
+padding:15px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.submit-btn:hover{
+background:white;
+}
+
+/* FOOTER */
+footer{
+background:black;
+text-align:center;
+padding:20px;
+color:var(--gold);
+}
+
+/* FLOAT WA */
+.whatsapp{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#25D366;
+color:white;
+padding:15px 18px;
+border-radius:50px;
+text-decoration:none;
+font-weight:600;
+box-shadow:0 4px 15px rgba(0,0,0,0.4);
+animation:pulse 2s infinite;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(-20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeUp{
+from{opacity:0; transform:translateY(40px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<img src="logo.png">
+<div class="header-buttons">
+<button onclick="toggleLang()">ID / EN</button>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<h1>PT. Mega Bintangmover Logistik</h1>
+<h2>Full Truck Load (FTL)</h2>
+<p>Speed • Safety • Reliability | Established 2023</p>
+</div>
+</section>
+
+<section class="section">
+<h2 style="color:var(--gold);">Truck Box Dimensions</h2>
+
+<div class="box-container">
+
+<div class="box-card">
+<h3>Type A – Isuzu FRR90Q</h3>
+<p>Length: 6.9 m</p>
+<p>Width: 2.1 m</p>
+<p>Height: 2.1 m</p>
+<p><strong>Max Capacity: 8000 kg</strong></p>
+<p>Volume: 30.4 m³</p>
+</div>
+
+<div class="box-card">
+<h3>Type B – Isuzu FRR90Q</h3>
+<p>Length: 7 m</p>
+<p>Width: 2.2 m</p>
+<p>Height: 2.3 m</p>
+<p><strong>Max Capacity: 8000 kg</strong></p>
+<p>Volume: 35.42 m³</p>
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<h2 style="color:var(--gold);">Booking Form</h2>
+
+<div class="booking">
+
+<form id="bookingForm">
+
+<input type="text" id="jemput" placeholder="Pickup Address" required>
+<input type="text" id="bongkar" placeholder="Delivery Address" required>
+
+<select id="boxSelect" required>
+<option value="">Select Box Type</option>
+<option>Type A (30.4 m³)</option>
+<option>Type B (35.42 m³)</option>
+</select>
+
+<input type="number" id="weight" max="8000" placeholder="Total Weight (Max 8000kg)" required>
+<input type="text" id="customerWA" placeholder="Customer WhatsApp" required>
+
+<button class="submit-btn">Submit Booking</button>
+
+</form>
+
+</div>
+</section>
+
+<a class="whatsapp" href="https://wa.me/6282210110148" target="_blank">
+Chat WhatsApp
+</a>
+
+<footer>
+© 2026 PT. Mega Bintangmover Logistik | Premium FTL Services
+</footer>
+
+<script>
+
+function toggleLang(){
+alert("Language toggle ready for next upgrade version.");
+}
+
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+let message =
+`New Booking - PT Mega Bintangmover Logistik
+
+Pickup: ${jemput.value}
+Delivery: ${bongkar.value}
+Box: ${boxSelect.value}
+Weight: ${weight.value} kg
+Customer WA: ${customerWA.value}`;
+
+window.open("https://wa.me/6282210110148?text="+encodeURIComponent(message));
+
+alert("Your booking form has been submitted, please wait for our customer service to quote you the price within 24 hours.");
+});
+
+</script>
+
+</body>
+</html>
